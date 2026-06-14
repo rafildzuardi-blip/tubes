@@ -535,27 +535,37 @@ return [
     'custom_js' => "
         <script>
             $(document).ready(function() {
-                // Tangkap form logout bawaan AdminLTE secara global
-                var logoutForm = $('#logout-form');
+                // 1. Cari semua tombol logout, lalu hapus fungsi klik bawaan AdminLTE secara paksa
+                var logoutBtn = $('a[href*=\"logout\"], button[type=\"submit\"]:contains(\"Log Out\")');
                 
-                if (logoutForm.length) {
-                    // Cegat saat form mencoba melakukan submit ke server
-                    logoutForm.on('submit', function(e) {
-                        e.preventDefault(); // Stop proses kirim data langsung
+                if (logoutBtn.length) {
+                    // Hapus atribut onclick bawaan biar tidak langsung keluar
+                    logoutBtn.removeAttr('onclick');
+                    
+                    // Unbind semua event klik yang menempel sebelumnya
+                    logoutBtn.off('click');
+                    
+                    // 2. Pasang fungsi SweetAlert2 kita yang baru ke tombolnya
+                    logoutBtn.on('click', function(e) {
+                        e.preventDefault(); // Tahan, jangan kasih lolos!
+                        e.stopPropagation();
                         
                         Swal.fire({
                             title: 'Konfirmasi Keluar',
                             text: 'Apakah Anda yakin ingin keluar dari aplikasi SIAKAD?',
-                            icon: 'warning',
+                            type: 'warning',
                             showCancelButton: true,
                             confirmButtonColor: '#3085d6',
                             cancelButtonColor: '#d33',
                             confirmButtonText: 'Ya, Keluar!',
                             cancelButtonText: 'Batal'
                         }).then((result) => {
-                            if (result.isConfirmed) {
-                                // Jika klik YA, matikan pencegat lalu submit beneran
-                                logoutForm.off('submit').submit();
+                            // Jika klik YA (di SweetAlert versi lama ditangkap lewat result.value)
+                            if (result.value || result.isConfirmed) {
+                                var form = $('#logout-form');
+                                if (form.length) {
+                                    form.submit(); // Baru beneran logout di sini
+                                }
                             }
                         });
                     });

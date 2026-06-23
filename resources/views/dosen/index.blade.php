@@ -6,14 +6,14 @@
 <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center pb-3 pb-sm-0">
     <div class="mb-3 mb-sm-0">
         <h1 class="mb-0 text-dark font-weight-bold" style="font-size: calc(1.5rem + 1vw);">
-            <i class="fas fa-user-tie text-primary"></i> 
+            <i class="fas fa-user-tie" style="color: #0b6851;"></i> 
             Data Dosen
         </h1>
         <small class="text-muted">Kelola Informasi dan Biodata Dosen Pengajar</small>
     </div>
 
     <div class="w-100 w-sm-auto">
-        <a href="{{ route('dosen.create') }}" class="btn btn-primary shadow-sm btn-block d-sm-inline-block">
+        <a href="{{ route('dosen.create') }}" class="btn text-white shadow-sm btn-block d-sm-inline-block" style="background-color: #029e74;">
             <i class="fas fa-plus-circle"></i> Tambah Dosen
         </a>
     </div>
@@ -21,6 +21,54 @@
 @stop
 
 @section('content')
+
+@section('css')
+<style>
+    /* 1. Bagian Header Logo (TUBES-PWL) */
+    .brand-link {
+        background-color: #0b6851 !important;
+        color: #ffffff !important;
+    }
+
+    /* 2. Badan Utama Sidebar */
+    .main-sidebar {
+        background-color: #062e26 !important;
+    }
+    .nav-sidebar .nav-link {
+        color: #c2c7d0 !important;
+    }
+    .nav-sidebar .nav-link i {
+        color: #c2c7d0 !important;
+    }
+
+    /* 3. Menu Aktif */
+    .nav-sidebar .nav-link.active {
+        background-color: #029e74 !important;
+        color: #ffffff !important;
+    }
+    .nav-sidebar .nav-link.active i {
+        color: #ffffff !important;
+    }
+
+    /* 4. Navbar Atas (Header Utama) */
+    nav.main-header.navbar,
+    .main-header.navbar-expand,
+    .main-header {
+        background-color: #004d40 !important;
+        border-bottom: 1px solid #062e26 !important;
+    }
+    nav.main-header.navbar .nav-link,
+    nav.main-header.navbar .nav-link i,
+    nav.main-header.navbar .navbar-nav .nav-item a {
+        color: #ffffff !important;
+    }
+
+    /* Custom Border Card Outline */
+    .card-outline-custom {
+        border-top: 3px solid #0b6851 !important;
+    }
+</style>
+@stop
 
 @if(session('success'))
 <div class="alert alert-success alert-dismissible fade show shadow-sm">
@@ -32,25 +80,26 @@
 </div>
 @endif
 
-<div class="card card-outline card-primary shadow-sm border-0">
+<div class="card card-outline card-outline-custom shadow-sm border-0">
 
     <div class="card-header bg-white">
         <h3 class="card-title font-weight-bold text-secondary mb-0">
-            <i class="fas fa-list text-primary mr-1"></i>
+            <i class="fas fa-list mr-1" style="color: #0b6851;"></i>
             Daftar Data Dosen
         </h3>
     </div>
 
-    <div class="card-body p-0 p-sm-3"> <div class="table-responsive w-full" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+    <div class="card-body p-0 p-sm-3"> 
+        <div class="table-responsive w-full" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
 
             <table class="table table-bordered table-hover mb-0" style="min-width: 600px; width: 100%;">
 
-                <thead style="background:#1E293B; color:white;">
+                <thead style="background: #062e26; color: white;">
                     <tr>
-                        <th class="text-center" width="60" style="border-color: #334155;">No</th>
-                        <th width="180" style="border-color: #334155;">NIDN</th>
-                        <th style="border-color: #334155;">Nama Dosen</th>
-                        <th class="text-center" width="150" style="border-color: #334155;">Aksi</th>
+                        <th class="text-center" width="60" style="border-color: #004d40;">No</th>
+                        <th width="180" style="border-color: #004d40;">NIDN</th>
+                        <th style="border-color: #004d40;">Nama Dosen</th>
+                        <th class="text-center" width="150" style="border-color: #004d40;">Aksi</th>
                     </tr>
                 </thead>
 
@@ -62,7 +111,7 @@
                         <td class="text-center align-middle">{{ $key + 1 }}</td>
 
                         <td class="align-middle font-weight-bold">
-                            <span class="badge bg-info px-2 py-1" style="font-size: 90%;">
+                            <span class="badge text-white px-2 py-1" style="font-size: 90%; background-color: #0b6851;">
                                 {{ $d->nidn }}
                             </span>
                         </td>

@@ -13,167 +13,172 @@
             margin:0;
             padding:0;
             box-sizing:border-box;
-            font-family:'Segoe UI',sans-serif;
+            font-family:'Segoe UI', sans-serif;
         }
 
         body{
-            background:linear-gradient(135deg,#0f172a,#1e3a8a);
+            background: linear-gradient(135deg, #0f172a, #064e3b);
             min-height:100vh;
             display:flex;
             justify-content:center;
             align-items:center;
-            /* Tambahan padding luar agar di HP tidak mentok kaca */
             padding: 20px;
         }
 
+        /* PERUBAHAN UTAMA: Layout vertikal tunggal yang simetris */
         .card{
-            background:white;
-            width:100%;
-            max-width:850px; /* Di desktop maksimal 850px, di HP otomatis mengecil */
-            border-radius:20px;
-            overflow:hidden;
-            box-shadow:0 15px 40px rgba(0,0,0,.25);
-            display:flex;
+            background: white;
+            width: 100%;
+            max-width: 500px; /* Lebih ramping dan fokus */
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,.3);
         }
 
-        .left{
-            flex:1;
-            background:#1d4ed8;
-            color:white;
-            padding:50px;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
+        /* Bagian Atas: Menjadi banner selamat datang */
+        .header-banner {
+            background: linear-gradient(135deg, #047857, #059669);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
         }
 
-        .left h1{
-            font-size:42px;
-            margin-bottom:15px;
+        .header-banner h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
         }
 
-        .left p{
-            opacity:.9;
-            line-height:1.8;
+        .header-banner p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.5;
         }
 
-        .right{
-            flex:1;
-            padding:50px;
-            text-align:center;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
+        /* Bagian Bawah: Area Konten & Navigasi */
+        .content-area {
+            padding: 40px 35px;
+            text-align: center;
+            background: #ffffff;
         }
 
-        .logo{
-            font-size:70px;
-            color:#2563eb;
-            margin-bottom:20px;
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: #f0fdf4;
+            color: #059669;
+            font-size: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            margin: -80px auto 20px auto; /* Menaikkan logo agar memotong garis border banner */
+            box-shadow: 0 8px 20px rgba(4, 120, 87, 0.15);
+            position: relative;
+            border: 4px solid white;
         }
 
-        h2{
-            margin-bottom:10px;
+        .content-area h2 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 8px;
         }
 
-        .btn{
-            display:block;
-            width:100%;
-            padding:15px;
-            margin-top:15px;
-            text-decoration:none;
-            border-radius:10px;
-            font-weight:600;
-            transition:.3s;
+        .content-area .sub-text {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 35px;
         }
 
-        .login{
-            background:#2563eb;
-            color:white;
+        /* PERUBAHAN UTAMA: Tombol dibuat berdampingan (Grid) */
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
         }
 
-        .login:hover{
-            background:#1d4ed8;
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all .3s ease;
         }
 
-        .register{
-            background:#e5e7eb;
-            color:#111827;
+        .login {
+            background: #059669;
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
         }
 
-        .register:hover{
-            background:#d1d5db;
+        .login:hover {
+            background: #047857;
+            transform: translateY(-2px);
         }
 
-        
-        @media (max-width: 768px) {
-            .card {
-                flex-direction: column; /* Kotak biru & putih otomatis melipat ke bawah */
-                max-width: 450px; /* Membatasi lebar card di HP agar pas di genggaman */
+        .register {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .register:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive HP */
+        @media (max-width: 480px) {
+            .content-area {
+                padding: 35px 20px;
             }
-
-            .left, .right {
-                padding: 30px 20px; /* Memperkecil padding di HP agar space input lebih lega */
-                text-align: center; /* Teks otomatis rata tengah di HP */
-            }
-
-            .left h1 {
-                font-size: 32px; /* Ukuran judul dikecilkan di HP agar tidak patah berantakan */
-                margin-bottom: 10px;
-            }
-
-            .left p {
-                font-size: 14px; /* Ukuran teks deskripsi disesuaikan layar HP */
-                line-height: 1.6;
-            }
-
-            .logo {
-                font-size: 55px; /* Icon topi toga sedikit dikecilkan di HP */
-                margin-bottom: 15px;
-            }
-
-            h2 {
-                font-size: 22px;
+            /* Jika di layar sangat kecil tombol terlalu sempit, otomatis tumpuk vertikal */
+            .button-group {
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
         }
     </style>
-
 </head>
 <body>
 
 <div class="card">
-
-    <div class="left">
+    <!-- Layout Atas: Informasi Utama -->
+    <div class="header-banner">
         <h1>SIAKAD IFB</h1>
         <p>
-            Sistem Informasi Akademik Mahasiswa.
-            Kelola data mahasiswa, dosen,
-            mata kuliah, jadwal kuliah,
-            dan Kartu Rencana Studi (KRS)
-            secara mudah dan terintegrasi.
+            Sistem Informasi Akademik Mahasiswa. Kelola data, jadwal kuliah, dan KRS secara terintegrasi.
         </p>
     </div>
 
-    <div class="right">
-        <div class="logo">
+    <!-- Layout Bawah: Log in & Register -->
+    <div class="content-area">
+        <div class="logo-circle">
             <i class="fas fa-graduation-cap"></i>
         </div>
 
         <h2>Selamat Datang</h2>
-        <p>
-            Tugas Besar Pemrograman Web Lanjut
-        </p>
+        <p class="sub-text">Tugas Besar Pemrograman Web Lanjut</p>
 
-        <a href="{{ route('login') }}" class="btn login">
-            <i class="fas fa-sign-in-alt"></i>
-            Login
-        </a>
+        <div class="button-group">
+            <a href="{{ route('login') }}" class="btn login">
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+            </a>
 
-        <a href="{{ route('register') }}" class="btn register">
-            <i class="fas fa-user-plus"></i>
-            Register
-        </a>
+            <a href="{{ route('register') }}" class="btn register">
+                <i class="fas fa-user-plus"></i>
+                Register
+            </a>
+        </div>
     </div>
-
 </div>
 
 </body>

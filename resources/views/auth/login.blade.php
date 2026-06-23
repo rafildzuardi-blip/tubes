@@ -3,125 +3,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIAKAD IFB</title>
+    <title>SIAKAD IFB - Login</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-            font-family:'Segoe UI',sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
         }
 
-        body{
-            min-height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            background:linear-gradient(135deg,#2563eb,#4f46e5);
+        body {
+            /* BACKGROUND FOTO LAPTOP & OVERLAY EMERALD GRADIENT */
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.4), rgba(6, 78, 59, 0.5)),
+                        url('https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=1600&auto=format&fit=crop') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
         }
 
-        .container{
-            width:100%;
-            max-width:420px;
-            padding:20px;
+        .container {
+            width: 100%;
+            max-width: 520px;
         }
 
-        .card{
-            background:#fff;
-            padding:40px;
-            border-radius:20px;
-            box-shadow:0 20px 40px rgba(0,0,0,.2);
+        /* CARD GAYA GRADASI EMERALD */
+        .card {
+            background: linear-gradient(135deg, #059669 0%, #1e293b 80%, #111827 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            color: white;
         }
 
-        .logo{
-            text-align:center;
-            font-size:50px;
-            margin-bottom:10px;
+        /* Header: Toga + Welcome! */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 5px;
         }
 
-        h1{
-            text-align:center;
-            color:#111827;
-            margin-bottom:8px;
-            font-size:32px;
+        .card-header i {
+            font-size: 42px;
         }
 
-        .subtitle{
-            text-align:center;
-            color:#6b7280;
-            margin-bottom:30px;
+        .card-header h1 {
+            font-size: 36px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: white;
         }
 
-        /* Style Baru untuk Kotak Error */
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        /* Kotak Pesan Error Laravel */
         .alert-error {
-            background-color: #fecaca;
-            color: #dc2626;
+            background-color: rgba(254, 202, 202, 0.2);
+            color: #fca5a5;
             padding: 12px;
             border-radius: 10px;
             margin-bottom: 20px;
             font-size: 14px;
-            border: 1px solid #fca5a5;
+            border: 1px solid rgba(252, 165, 165, 0.3);
         }
+        
         .alert-error ul {
             padding-left: 20px;
         }
 
-        .input-group{
-            margin-bottom:18px;
+        .input-group {
+            margin-bottom: 22px;
         }
 
-        .input-group label{
-            display:block;
-            margin-bottom:6px;
-            color:#374151;
-            font-weight:600;
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            font-size: 16px;
         }
 
-        .input-group input{
-            width:100%;
-            padding:13px;
-            border:1px solid #d1d5db;
-            border-radius:10px;
-            outline:none;
-            transition:.3s;
+        /* INPUT FIELD DENGAN KOTAK IKON ABU-ABU */
+        .input-container {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
-        .input-group input:focus{
-            border-color:#2563eb;
-            box-shadow:0 0 0 3px rgba(37,99,235,.15);
+        .icon-box {
+            background: #e5e7eb;
+            color: #4b5563;
+            width: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            border-right: 1px solid #d1d5db;
         }
 
-        .remember{
-            display:flex;
-            align-items:center;
-            gap:8px;
-            margin-bottom:20px;
-            color:#4b5563;
+        .input-container input {
+            flex: 1;
+            padding: 14px 15px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            color: #1f2937;
         }
 
-        .btn{
-            width:100%;
-            border:none;
-            padding:14px;
-            background:#2563eb;
-            color:white;
-            font-size:16px;
-            font-weight:bold;
-            border-radius:10px;
-            cursor:pointer;
-            transition:.3s;
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
         }
 
-        .btn:hover{
-            background:#1d4ed8;
+        .remember input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
         }
 
-        .footer{
-            text-align:center;
-            margin-top:20px;
-            color:#9ca3af;
-            font-size:14px;
+        /* TOMBOL LOGIN UTAMA */
+        .btn {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+        }
+        
+        .forgot-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .forgot-link a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .forgot-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+            .card-header h1 {
+                font-size: 30px;
+            }
         }
     </style>
 </head>
@@ -131,9 +198,10 @@
 
     <div class="card">
 
-        <div class="logo">🎓</div>
-
-        <h1>SIAKAD IFB</h1>
+        <div class="card-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h1>Welcome!</h1>
+        </div>
 
         <p class="subtitle">
             Sistem Informasi Akademik Mahasiswa
@@ -154,35 +222,49 @@
 
             <div class="input-group">
                 <label>Email</label>
-                <input
-                    type="email"
-                    name="email"
-                    value="{{ old('email') }}" 
-                    placeholder="Masukkan email"
-                    required
-                    autofocus
-                >
+                <div class="input-container">
+                    <div class="icon-box">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ old('email') }}" 
+                        placeholder="Masukkan email"
+                        required
+                        autofocus
+                    >
+                </div>
             </div>
 
             <div class="input-group">
                 <label>Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    required
-                >
+                <div class="input-container">
+                    <div class="icon-box">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+                </div>
             </div>
 
             <div class="remember">
-                <input type="checkbox" name="remember">
-                <span>Ingat Saya</span>
+                <input type="checkbox" name="remember" id="remember">
+                <label style="font-weight: normal; cursor: pointer;" for="remember">Ingat Saya</label>
             </div>
 
             <button type="submit" class="btn">
-                Login
+                <i class="fas fa-sign-in-alt"></i> Login
             </button>
         </form>
+
+        <div class="forgot-link">
+            <a href="#">Forgotten your username or password?</a>
+        </div>
 
         <div class="footer">
             © 2026 SIAKAD IFB
